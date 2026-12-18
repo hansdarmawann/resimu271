@@ -58,8 +58,8 @@ def excel_weeknum(ts: pd.Series) -> pd.Series:
     Weeks start on Sunday; the week containing 1 January is week 1.
     """
     jan1 = pd.to_datetime(ts.dt.year.astype(str) + "-01-01")
-    sunday_based_offset = (jan1.dt.dayofweek + 1) % 7
-    return (ts.dt.dayofyear - 1 + sunday_based_offset) // 7 + 1
+    sunday_based_offset = (jan1.dt.day_of_week + 1) % 7
+    return (ts.dt.day_of_year - 1 + sunday_based_offset) // 7 + 1
 
 
 # Excel: =WEEKNUM($B2)
@@ -81,7 +81,7 @@ calendar["is_reset_period"] = (
 # %%
 # Derived columns, added after the nine original ones.
 calendar["month_num"] = calendar["date_time"].dt.month
-calendar["day_of_week_num"] = calendar["date_time"].dt.dayofweek
+calendar["day_of_week_num"] = calendar["date_time"].dt.day_of_week
 calendar["hour_of_day"] = calendar["date_time"].dt.hour
 calendar["date"] = calendar["date_time"].dt.date
 display(calendar.head(8))
